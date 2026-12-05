@@ -1,0 +1,49 @@
+/* ==========================================================
+   ONE BRAIN CELL — DESIGN TOKENS
+   The single source of truth for colours, fonts, sizes.
+   Change a value here and it updates across the whole app.
+   ========================================================== */
+
+:root {
+  /* ---- Brand palette: Midnight Berry ---- */
+  --berry: #9b287b;
+  --plum: #5c164e;
+  --aubergine: #402039;
+  --ink: #170f11;
+  --sky: #68c5db;
+
+  /* ---- Supporting colours ---- */
+  --cream: #f9dbbd;
+  --blush: #ffa5ab;
+  --soft-pink: #f7b8c8;
+  --sage: #a9c98a;
+  --honey: #e8b86d;
+
+  /* ---- Fonts ---- */
+  --font-display: "Fredoka", system-ui, sans-serif; /* logo, headings, buttons */
+  --font-hand: "Kalam", cursive; /* handwritten notes, questions */
+  --font-body: "Nunito Sans", system-ui, sans-serif; /* readable body text */
+
+  /* ---- Spacing scale ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 5rem;
+
+  /* ---- Corner radii (use ONLY these, for consistency) ---- */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* ---- Shadows (soft and warm, never harsh black) ---- */
+  --shadow-soft: 0 4px 14px rgba(64, 32, 57, 0.18);
+  --shadow-lift: 0 8px 24px rgba(64, 32, 57, 0.28);
+
+  /* ---- Borders ---- */
+  --border-chunky: 3px solid var(--ink);
+}
