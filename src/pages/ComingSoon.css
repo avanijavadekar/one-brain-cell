@@ -1,0 +1,28 @@
+.coming-soon {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-5);
+  text-align: center;
+}
+
+.coming-soon__title {
+  font-size: 2.6rem;
+  color: var(--soft-pink);
+  margin: var(--space-4) 0 0;
+}
+
+.coming-soon__message {
+  max-width: 30rem;
+  margin: 0;
+}
+
+.coming-soon__tag {
+  font-family: var(--font-hand);
+  font-size: 1.4rem;
+  color: var(--honey);
+  margin: 0 0 var(--space-4);
+}
