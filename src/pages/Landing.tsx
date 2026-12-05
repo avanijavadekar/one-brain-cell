@@ -1,5 +1,6 @@
 import Brain from "../components/Brain/Brain";
 import Button from "../components/Button/Button";
+import Logo from "../components/Logo/Logo";
 import type { ExpressionName } from "../components/Brain/expressions";
 import "./Landing.css";
 
@@ -30,10 +31,7 @@ function Landing() {
   return (
     <div className="landing">
       <header className="landing__header">
-        <span className="landing__logo">
-          <span className="landing__logo-small">one</span>
-          <span className="landing__logo-big">Brain Cell</span>
-        </span>
+        <Logo />
       </header>
 
       <main>
