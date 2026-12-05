@@ -76,11 +76,11 @@
 /* Equal-sized tiles in tidy rows */
 .picker__options {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
   gap: var(--space-3);
 }
 
-/* Every choice button looks and sizes the same */
+/* ---------- Text buttons (toolbar) ---------- */
 .option {
   display: flex;
   align-items: center;
@@ -90,7 +90,6 @@
   font-size: 1rem;
   line-height: 1.2;
   text-align: center;
-  text-transform: capitalize;
   color: var(--cream);
   background: var(--plum);
   border: var(--border-chunky);
@@ -109,13 +108,58 @@
   outline-offset: 3px;
 }
 
-.option.is-selected,
 .option--primary {
   background: var(--berry);
+  font-size: 1.15rem;
 }
 
-.option--primary {
-  font-size: 1.15rem;
+/* ---------- Picture tiles ---------- */
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  background: var(--cream);
+  color: var(--ink);
+  border: var(--border-chunky);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tile:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-soft);
+}
+
+.tile:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 3px;
+}
+
+/* Selected: a honey ring and a tiny tilt, like a sticker pressed down */
+.tile.is-selected {
+  box-shadow: 0 0 0 4px var(--honey);
+  transform: rotate(-1.5deg);
+}
+
+.tile__art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+.tile__label {
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  line-height: 1.1;
+  text-transform: capitalize;
+  text-align: center;
+}
+
+.tile.is-selected .tile__label {
+  font-weight: 700;
 }
 
 /* ---------- Phones and small screens ---------- */
@@ -141,7 +185,7 @@
   }
 
   .brain-preview__stage .brain {
-    max-width: 150px; /* smaller brain so the buttons have room */
+    max-width: 150px; /* smaller brain so the tiles have room */
   }
 
   .picker {
@@ -149,6 +193,7 @@
   }
 
   .picker__options {
-    grid-template-columns: repeat(2, 1fr); /* two neat columns on phones */
+    grid-template-columns: repeat(3, 1fr); /* three tiles per row on phones */
+    gap: var(--space-2);
   }
 }

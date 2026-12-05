@@ -1,9 +1,15 @@
 import { useState } from "react";
+import type { ReactNode } from "react";
 import Brain from "../components/Brain/Brain";
 import { expressionNames } from "../components/Brain/expressions";
 import type { ExpressionName } from "../components/Brain/expressions";
 import { accessoriesIn, emptyLook } from "../components/Brain/accessories";
 import type { AccessoryCategory, BrainLook } from "../components/Brain/accessories";
+import {
+  AccessoryThumb,
+  ExpressionThumb,
+  NoneThumb,
+} from "../components/Brain/Thumbnails";
 import "./BrainPreview.css";
 
 const categories: { key: AccessoryCategory; label: string }[] = [
@@ -23,6 +29,27 @@ function randomChoice(category: AccessoryCategory): string | null {
   // One extra "slot" means there is a chance of choosing nothing
   const index = Math.floor(Math.random() * (options.length + 1));
   return index === options.length ? null : options[index].id;
+}
+
+// One picture tile: a drawing on top, a handwritten name underneath
+type TileProps = {
+  label: string;
+  selected: boolean;
+  onClick: () => void;
+  children: ReactNode; // the drawing
+};
+
+function Tile({ label, selected, onClick, children }: TileProps) {
+  return (
+    <button
+      className={`tile ${selected ? "is-selected" : ""}`}
+      onClick={onClick}
+      aria-pressed={selected}
+    >
+      {children}
+      <span className="tile__label">{label}</span>
+    </button>
+  );
 }
 
 function BrainPreview() {
@@ -74,13 +101,14 @@ function BrainPreview() {
             <h2 className="picker__title">Expression</h2>
             <div className="picker__options">
               {expressionNames.map((name) => (
-                <button
+                <Tile
                   key={name}
-                  className={`option ${name === expression ? "is-selected" : ""}`}
+                  label={name}
+                  selected={name === expression}
                   onClick={() => setExpression(name)}
                 >
-                  {name}
-                </button>
+                  <ExpressionThumb name={name} />
+                </Tile>
               ))}
             </div>
           </section>
@@ -89,20 +117,22 @@ function BrainPreview() {
             <section className="picker" key={category.key}>
               <h2 className="picker__title">{category.label}</h2>
               <div className="picker__options">
-                <button
-                  className={`option ${look[category.key] === null ? "is-selected" : ""}`}
+                <Tile
+                  label="None"
+                  selected={look[category.key] === null}
                   onClick={() => choose(category.key, null)}
                 >
-                  None
-                </button>
+                  <NoneThumb />
+                </Tile>
                 {accessoriesIn(category.key).map((item) => (
-                  <button
+                  <Tile
                     key={item.id}
-                    className={`option ${look[category.key] === item.id ? "is-selected" : ""}`}
+                    label={item.name}
+                    selected={look[category.key] === item.id}
                     onClick={() => choose(category.key, item.id)}
                   >
-                    {item.name}
-                  </button>
+                    <AccessoryThumb accessory={item} />
+                  </Tile>
                 ))}
               </div>
             </section>
