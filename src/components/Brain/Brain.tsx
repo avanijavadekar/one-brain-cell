@@ -1,6 +1,8 @@
 import "./Brain.css";
 import { expressions, OUTLINE } from "./expressions";
 import type { ExpressionName } from "./expressions";
+import { findAccessory, emptyLook } from "./accessories";
+import type { BrainLook } from "./accessories";
 
 // Each bump of the brain: [centre x, centre y, radius]
 const bumps: [number, number, number][] = [
@@ -21,11 +23,21 @@ const BLUSH = "#ff8fa3";
 
 type BrainProps = {
   expression?: ExpressionName; // which face to show
+  look?: BrainLook; // which accessories to wear
   size?: number; // width in pixels
   animated?: boolean; // breathing and blinking on or off
 };
 
-function Brain({ expression = "happy", size = 200, animated = true }: BrainProps) {
+function Brain({
+  expression = "happy",
+  look = emptyLook,
+  size = 200,
+  animated = true,
+}: BrainProps) {
+  const headwear = findAccessory(look.headwear);
+  const eyewear = findAccessory(look.eyewear);
+  const neckwear = findAccessory(look.neckwear);
+
   return (
     <svg
       className={`brain ${animated ? "brain--animated" : ""}`}
@@ -74,6 +86,11 @@ function Brain({ expression = "happy", size = 200, animated = true }: BrainProps
 
         {/* The face changes depending on the expression */}
         <g className="brain__face">{expressions[expression]}</g>
+
+        {/* Accessories sit on top, each in its own layer */}
+        {neckwear && <g className="brain__accessory">{neckwear.art}</g>}
+        {eyewear && <g className="brain__accessory">{eyewear.art}</g>}
+        {headwear && <g className="brain__accessory">{headwear.art}</g>}
       </g>
     </svg>
   );
