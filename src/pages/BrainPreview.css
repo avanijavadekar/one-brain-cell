@@ -1,0 +1,75 @@
+.brain-preview {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-5);
+  text-align: center;
+}
+
+.brain-preview__title {
+  font-size: 3rem;
+  color: var(--soft-pink);
+  margin-bottom: var(--space-1);
+}
+
+.brain-preview__note {
+  font-family: var(--font-hand);
+  font-size: 1.4rem;
+  color: var(--honey);
+  margin: 0 0 var(--space-6);
+}
+
+.brain-preview__stage {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-6);
+  margin-bottom: var(--space-5);
+  background: var(--plum);
+  border-radius: var(--radius-lg);
+}
+
+.brain-preview__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: center;
+  margin-bottom: var(--space-7);
+}
+
+.brain-preview__button {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  text-transform: capitalize;
+  color: var(--cream);
+  background: var(--plum);
+  border: var(--border-chunky);
+  border-radius: var(--radius-pill);
+  padding: var(--space-2) var(--space-5);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.brain-preview__button:hover {
+  transform: translateY(-2px);
+}
+
+.brain-preview__button.is-selected {
+  background: var(--berry);
+}
+
+.brain-preview__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-4);
+}
+
+.brain-preview__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--plum);
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  text-transform: capitalize;
+}

@@ -1,0 +1,47 @@
+.brain {
+  display: block;
+  overflow: visible;
+}
+
+/* Lets CSS scale a shape around its own centre */
+.brain__figure,
+.brain__eye {
+  transform-box: fill-box;
+}
+
+.brain__figure {
+  transform-origin: 50% 100%; /* grow from the feet */
+}
+
+.brain__eye {
+  transform-origin: 50% 50%;
+}
+
+.brain--animated .brain__figure {
+  animation: brain-breathe 3.6s ease-in-out infinite;
+}
+
+.brain--animated .brain__eye {
+  animation: brain-blink 5s infinite;
+}
+
+@keyframes brain-breathe {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.02, 1.035);
+  }
+}
+
+@keyframes brain-blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
