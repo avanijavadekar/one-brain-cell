@@ -1,24 +1,15 @@
 import { Routes, Route } from "react-router-dom";
 import Landing from "./pages/Landing";
 import ComingSoon from "./pages/ComingSoon";
-import BrainPreview from "./pages/BrainPreview";
+import Studio from "./pages/Studio";
 
 function App() {
   return (
     <Routes>
       <Route path="/" element={<Landing />} />
-      <Route path="/brain-preview" element={<BrainPreview />} />
+      <Route path="/studio" element={<Studio />} />
 
       {/* Placeholders until these pages are really built */}
-      <Route
-        path="/studio"
-        element={
-          <ComingSoon
-            title="Character studio"
-            message="This is where you'll dress up your brain with bows, glasses and hats."
-          />
-        }
-      />
       <Route
         path="/create"
         element={

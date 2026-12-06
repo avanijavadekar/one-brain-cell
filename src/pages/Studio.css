@@ -1,25 +1,29 @@
-.brain-preview {
+.studio {
   max-width: 1000px;
   margin: 0 auto;
-  padding: var(--space-6) var(--space-5) var(--space-8);
-  text-align: center;
+  padding: var(--space-5) var(--space-5) var(--space-8);
 }
 
-.brain-preview__title {
-  font-size: 3rem;
+.studio__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+.studio__header .button {
+  font-size: 1rem;
+  padding: var(--space-2) var(--space-5);
+}
+
+.studio__title {
+  font-size: 2.2rem;
   color: var(--soft-pink);
-  margin-bottom: var(--space-1);
-}
-
-.brain-preview__note {
-  font-family: var(--font-hand);
-  font-size: 1.4rem;
-  color: var(--honey);
-  margin: 0 0 var(--space-6);
+  margin: 0;
 }
 
 /* ---------- Two-column layout ---------- */
-.brain-preview__layout {
+.studio__layout {
   display: grid;
   grid-template-columns: 340px 1fr;
   gap: var(--space-6);
@@ -27,30 +31,40 @@
 }
 
 /* The brain panel: sticks to the top of the screen while you scroll */
-.brain-preview__stage {
+.studio__stage {
   position: sticky;
   top: var(--space-5);
   display: flex;
-  justify-content: center;
-  padding: var(--space-6) var(--space-4);
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-6) var(--space-4) var(--space-5);
   background: var(--plum);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-soft);
   z-index: 5;
 }
 
-.brain-preview__stage .brain {
+.studio__stage .brain {
   width: 100%;
   max-width: 280px;
   height: auto;
 }
 
+.studio__nameplate {
+  font-family: var(--font-hand);
+  font-size: 1.7rem;
+  color: var(--honey);
+  margin: var(--space-3) 0 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
 /* ---------- Controls column ---------- */
-.brain-preview__controls {
+.studio__controls {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  text-align: left;
 }
 
 /* Top row: Give me a brain (wider) + Reset */
@@ -80,7 +94,46 @@
   gap: var(--space-3);
 }
 
-/* ---------- Text buttons (toolbar) ---------- */
+/* ---------- Name box and save ---------- */
+.name-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-3);
+}
+
+.name-row__input {
+  min-width: 0;
+  min-height: 48px;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  color: var(--ink);
+  background: var(--cream);
+  border: var(--border-chunky);
+  border-radius: var(--radius-pill);
+  padding: var(--space-2) var(--space-5);
+}
+
+.name-row__input::placeholder {
+  color: rgba(23, 15, 17, 0.55);
+}
+
+.name-row__input:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 3px;
+}
+
+.studio__status {
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  color: var(--sage);
+  margin: var(--space-3) 0 0;
+}
+
+.studio__status.is-warning {
+  color: var(--honey);
+}
+
+/* ---------- Text buttons ---------- */
 .option {
   display: flex;
   align-items: center;
@@ -94,12 +147,12 @@
   background: var(--plum);
   border: var(--border-chunky);
   border-radius: var(--radius-pill);
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-5);
   cursor: pointer;
   transition: transform 0.15s ease;
 }
 
-.option:hover {
+.option:hover:not(:disabled) {
   transform: translateY(-2px);
 }
 
@@ -111,6 +164,11 @@
 .option--primary {
   background: var(--berry);
   font-size: 1.15rem;
+}
+
+.option:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 /* ---------- Picture tiles ---------- */
@@ -164,28 +222,32 @@
 
 /* ---------- Phones and small screens ---------- */
 @media (max-width: 800px) {
-  .brain-preview {
+  .studio {
     padding-top: 0; /* let the brain panel reach the very top */
   }
 
-  .brain-preview__title,
-  .brain-preview__note {
-    display: none; /* save space for the brain */
+  .studio__header {
+    display: none; /* save space for the brain; Back home returns later */
   }
 
-  .brain-preview__layout {
+  .studio__layout {
     grid-template-columns: 1fr;
     gap: var(--space-4);
   }
 
-  .brain-preview__stage {
+  .studio__stage {
     top: 0;
     padding: var(--space-3);
     border-radius: 0 0 var(--radius-lg) var(--radius-lg);
   }
 
-  .brain-preview__stage .brain {
-    max-width: 150px; /* smaller brain so the tiles have room */
+  .studio__stage .brain {
+    max-width: 130px; /* smaller brain so the tiles have room */
+  }
+
+  .studio__nameplate {
+    font-size: 1.3rem;
+    margin-top: var(--space-1);
   }
 
   .picker {
@@ -195,5 +257,9 @@
   .picker__options {
     grid-template-columns: repeat(3, 1fr); /* three tiles per row on phones */
     gap: var(--space-2);
+  }
+
+  .name-row {
+    grid-template-columns: 1fr;
   }
 }

@@ -1,16 +1,24 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
 import Brain from "../components/Brain/Brain";
+import Button from "../components/Button/Button";
 import { expressionNames } from "../components/Brain/expressions";
 import type { ExpressionName } from "../components/Brain/expressions";
 import { accessoriesIn, emptyLook } from "../components/Brain/accessories";
-import type { AccessoryCategory, BrainLook } from "../components/Brain/accessories";
+import type { AccessoryCategory } from "../components/Brain/accessories";
 import {
   AccessoryThumb,
   ExpressionThumb,
   NoneThumb,
 } from "../components/Brain/Thumbnails";
-import "./BrainPreview.css";
+import {
+  MAX_NAME_LENGTH,
+  defaultProfile,
+  loadProfile,
+  saveProfile,
+} from "../lib/profile";
+import type { Profile } from "../lib/profile";
+import "./Studio.css";
 
 const categories: { key: AccessoryCategory; label: string }[] = [
   { key: "headwear", label: "Headwear" },
@@ -26,7 +34,6 @@ function pickRandom<T>(items: T[]): T {
 // Randomly choose an accessory (or none) for a category
 function randomChoice(category: AccessoryCategory): string | null {
   const options = accessoriesIn(category);
-  // One extra "slot" means there is a chance of choosing nothing
   const index = Math.floor(Math.random() * (options.length + 1));
   return index === options.length ? null : options[index].id;
 }
@@ -36,7 +43,7 @@ type TileProps = {
   label: string;
   selected: boolean;
   onClick: () => void;
-  children: ReactNode; // the drawing
+  children: ReactNode;
 };
 
 function Tile({ label, selected, onClick, children }: TileProps) {
@@ -52,42 +59,98 @@ function Tile({ label, selected, onClick, children }: TileProps) {
   );
 }
 
-function BrainPreview() {
-  const [expression, setExpression] = useState<ExpressionName>("happy");
-  const [look, setLook] = useState<BrainLook>(emptyLook);
+function Studio() {
+  // "saved" is what is stored; "draft" is what you are editing right now
+  const [saved, setSaved] = useState<Profile>(loadProfile);
+  const [draft, setDraft] = useState<Profile>(saved);
+  const [saveFailed, setSaveFailed] = useState(false);
 
-  // Change one category of the look, keeping the others the same
+  const hasChanges = JSON.stringify(draft) !== JSON.stringify(saved);
+
+  function setName(name: string) {
+    setDraft({ ...draft, name });
+  }
+
+  function setExpression(expression: ExpressionName) {
+    setDraft({ ...draft, expression });
+  }
+
   function choose(category: AccessoryCategory, id: string | null) {
-    setLook({ ...look, [category]: id });
+    setDraft({ ...draft, look: { ...draft.look, [category]: id } });
   }
 
   function randomise() {
-    setExpression(pickRandom(expressionNames));
-    setLook({
-      headwear: randomChoice("headwear"),
-      eyewear: randomChoice("eyewear"),
-      neckwear: randomChoice("neckwear"),
+    setDraft({
+      ...draft, // keeps the name
+      expression: pickRandom(expressionNames),
+      look: {
+        headwear: randomChoice("headwear"),
+        eyewear: randomChoice("eyewear"),
+        neckwear: randomChoice("neckwear"),
+      },
     });
   }
 
   function reset() {
-    setLook(emptyLook);
-    setExpression("happy");
+    setDraft({ ...defaultProfile, name: draft.name, look: emptyLook });
   }
 
-  return (
-    <main className="brain-preview">
-      <h1 className="brain-preview__title">Meet the brain</h1>
-      <p className="brain-preview__note">(temporary preview page)</p>
+  function save() {
+    const ok = saveProfile(draft);
+    setSaveFailed(!ok);
+    if (ok) setSaved(draft);
+  }
 
-      <div className="brain-preview__layout">
+  let status = "All saved on this device";
+  if (saveFailed) status = "Couldn't save. Your browser may be blocking storage.";
+  else if (hasChanges) status = "You have unsaved changes";
+
+  return (
+    <main className="studio">
+      <header className="studio__header">
+        <Button to="/" variant="ghost">
+          Back home
+        </Button>
+        <h1 className="studio__title">Character studio</h1>
+      </header>
+
+      <div className="studio__layout">
         {/* Left column: the brain, which stays on screen while you scroll */}
-        <div className="brain-preview__stage">
-          <Brain expression={expression} look={look} size={280} />
+        <div className="studio__stage">
+          <Brain expression={draft.expression} look={draft.look} size={280} />
+          <p className="studio__nameplate">{draft.name || "Unnamed brain"}</p>
         </div>
 
         {/* Right column: all the controls, which scroll */}
-        <div className="brain-preview__controls">
+        <div className="studio__controls">
+          <section className="picker">
+            <h2 className="picker__title">Name</h2>
+            <div className="name-row">
+              <input
+                className="name-row__input"
+                type="text"
+                value={draft.name}
+                maxLength={MAX_NAME_LENGTH}
+                placeholder="Name your brain"
+                aria-label="Brain name"
+                onChange={(event) => setName(event.target.value)}
+              />
+              <button
+                className="option option--primary"
+                onClick={save}
+                disabled={!hasChanges}
+              >
+                Save brain
+              </button>
+            </div>
+            <p
+              className={`studio__status ${hasChanges || saveFailed ? "is-warning" : ""}`}
+              role="status"
+            >
+              {status}
+            </p>
+          </section>
+
           <div className="toolbar">
             <button className="option option--primary" onClick={randomise}>
               Give me a brain
@@ -104,7 +167,7 @@ function BrainPreview() {
                 <Tile
                   key={name}
                   label={name}
-                  selected={name === expression}
+                  selected={name === draft.expression}
                   onClick={() => setExpression(name)}
                 >
                   <ExpressionThumb name={name} />
@@ -119,7 +182,7 @@ function BrainPreview() {
               <div className="picker__options">
                 <Tile
                   label="None"
-                  selected={look[category.key] === null}
+                  selected={draft.look[category.key] === null}
                   onClick={() => choose(category.key, null)}
                 >
                   <NoneThumb />
@@ -128,7 +191,7 @@ function BrainPreview() {
                   <Tile
                     key={item.id}
                     label={item.name}
-                    selected={look[category.key] === item.id}
+                    selected={draft.look[category.key] === item.id}
                     onClick={() => choose(category.key, item.id)}
                   >
                     <AccessoryThumb accessory={item} />
@@ -143,4 +206,4 @@ function BrainPreview() {
   );
 }
 
-export default BrainPreview;
+export default Studio;
