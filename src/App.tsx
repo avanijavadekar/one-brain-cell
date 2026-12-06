@@ -2,12 +2,14 @@ import { Routes, Route } from "react-router-dom";
 import Landing from "./pages/Landing";
 import ComingSoon from "./pages/ComingSoon";
 import Studio from "./pages/Studio";
+import Garden from "./pages/Garden";
 
 function App() {
   return (
     <Routes>
       <Route path="/" element={<Landing />} />
       <Route path="/studio" element={<Studio />} />
+      <Route path="/garden" element={<Garden />} />
 
       {/* Placeholders until these pages are really built */}
       <Route
