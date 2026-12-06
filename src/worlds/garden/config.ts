@@ -26,3 +26,6 @@ export const colours = {
   cushion: "#ffa5ab",
   honey: "#e8b86d",
 };
+// The order seats get filled as players arrive: the seat nearest the camera first,
+// then its neighbours, so a small group looks balanced.
+export const seatFillOrder = [2, 1, 3, 0, 4, 7, 5, 6];

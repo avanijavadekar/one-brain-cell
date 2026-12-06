@@ -16,6 +16,8 @@ import {
 } from "./Props";
 import { cached, makeBlanketTexture, makeGroundTexture, makeSurfaceTexture } from "./painting";
 import { seatPositions } from "./config";
+import Seats from "./Seats";
+import type { SeatedPlayer } from "./Seats";
 
 type Position = [number, number, number];
 
@@ -104,7 +106,7 @@ const lanternSpots: Position[] = [
   [6.4, 4.0, -3.4],
 ];
 
-function GardenScene() {
+function GardenScene({ players = [] }: { players?: SeatedPlayer[] }) {
   const ground = cached("ground", makeGroundTexture);
   const blanket = cached("blanket", makeBlanketTexture);
   const cushionPaint = cached("cushion", () =>
@@ -185,6 +187,9 @@ function GardenScene() {
       {looseStrawberries.map((s, i) => (
         <Strawberry key={`berry-${i}`} position={s} />
       ))}
+
+            {/* ---------- The brains ---------- */}
+      <Seats players={players} />
 
       {/* ---------- Things in the air ---------- */}
       <Sparkles />
