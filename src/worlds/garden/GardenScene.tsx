@@ -18,6 +18,8 @@ import { cached, makeBlanketTexture, makeGroundTexture, makeSurfaceTexture } fro
 import { seatPositions } from "./config";
 import Seats from "./Seats";
 import type { SeatedPlayer } from "./Seats";
+import { BasketGlow, Napkin } from "./Napkin";
+import type { RevealProps } from "./reveal";
 
 type Position = [number, number, number];
 
@@ -106,7 +108,13 @@ const lanternSpots: Position[] = [
   [6.4, 4.0, -3.4],
 ];
 
-function GardenScene({ players = [] }: { players?: SeatedPlayer[] }) {
+function GardenScene({
+  players = [],
+  revealProps,
+}: {
+  players?: SeatedPlayer[];
+  revealProps: RevealProps;
+}) {
   const ground = cached("ground", makeGroundTexture);
   const blanket = cached("blanket", makeBlanketTexture);
   const cushionPaint = cached("cushion", () =>
@@ -152,7 +160,13 @@ function GardenScene({ players = [] }: { players?: SeatedPlayer[] }) {
 
       {/* ---------- The basket in the middle ---------- */}
       <Shadow position={[0, 0]} size={2.6} />
-      <Basket />
+            <Basket reveal={revealProps.reveal} canTap={revealProps.canTap} onTap={revealProps.onTap} />
+      <BasketGlow reveal={revealProps.reveal} />
+      <Napkin
+        reveal={revealProps.reveal}
+        question={revealProps.question}
+        onRevealed={revealProps.onRevealed}
+      />
 
       {/* ---------- On the blanket ---------- */}
       <Teapot position={teapotSpot} />

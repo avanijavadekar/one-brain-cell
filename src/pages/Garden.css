@@ -135,3 +135,62 @@
     display: none;
   }
 }
+
+/* ---------- Question panel: a napkin-style card ---------- */
+.garden__panel-title--spaced {
+  margin-top: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 2px solid rgba(249, 219, 189, 0.25);
+}
+
+.garden__question {
+  position: absolute;
+  top: 5rem;
+  left: 50%;
+  z-index: 10;
+  width: min(560px, calc(100% - 2 * var(--space-4)));
+  padding: var(--space-5) var(--space-6);
+  text-align: center;
+  color: var(--ink);
+  background: #fbf0df;
+  border: var(--border-chunky);
+  border-radius: var(--radius-lg);
+  /* a stitched hem, like a napkin edge */
+  box-shadow: inset 0 0 0 9px #fbf0df, inset 0 0 0 12px rgba(222, 120, 150, 0.55),
+    var(--shadow-lift);
+  transform: translateX(-50%) rotate(-0.6deg);
+  animation: question-in 0.5s ease-out;
+}
+
+@keyframes question-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(14px) rotate(-1.5deg) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) rotate(-0.6deg) scale(1);
+  }
+}
+
+.garden__question-label {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--berry);
+  margin: 0 0 var(--space-2);
+}
+
+.garden__question-text {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  line-height: 1.2;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .garden__question {
+    top: 4.5rem;
+    padding: var(--space-4) var(--space-5);
+  }
+}
